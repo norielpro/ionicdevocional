@@ -1,0 +1,27 @@
+.estudio-content {
+  padding: 16px;
+}
+
+.autor {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.imagen-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.imagen-container ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contenido p {
+  margin-bottom: 16px;
+  line-height: 1.6;
+  text-align: justify;
+}

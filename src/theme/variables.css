@@ -1,0 +1,48 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+
+:root {
+  --ion-font-size-base: 16px;
+}
+
+.font-small {
+  --ion-font-size-base: 14px;
+}
+
+.font-medium {
+  --ion-font-size-base: 16px;
+}
+
+.font-large {
+  --ion-font-size-base: 18px;
+}
+
+body.font-small {
+  font-size: 14px;
+}
+
+body.font-medium {
+  font-size: 16px;
+}
+
+body.font-large {
+  font-size: 18px;
+}
+
+body.font-small ion-card p,
+body.font-small .modal-seccion p,
+body.font-small .contenido p {
+  font-size: 13px !important;
+}
+
+body.font-medium ion-card p,
+body.font-medium .modal-seccion p,
+body.font-medium .contenido p {
+  font-size: 15px !important;
+}
+
+body.font-large ion-card p,
+body.font-large .modal-seccion p,
+body.font-large .contenido p {
+  font-size: 17px !important;
+}

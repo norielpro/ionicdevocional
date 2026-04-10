@@ -1,0 +1,60 @@
+.config-content {
+  --padding-top: 16px;
+}
+
+.config-section {
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ion-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+.segment-container {
+  margin-top: 8px;
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+ion-segment {
+  --background: transparent;
+}
+
+ion-segment-button {
+  --background-checked: var(--ion-color-primary);
+  --color-checked: white;
+  --border-radius: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.config-section ion-list {
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.config-section ion-item {
+  --background: transparent;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --inner-padding-end: 0;
+}
+
+.config-section ion-item h3 {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.config-section ion-item p {
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
