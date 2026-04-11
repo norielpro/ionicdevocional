@@ -1,17 +1,26 @@
 import { useEffect, useState } from 'react';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonSegment, IonSegmentButton, IonButton, IonDatetime, IonModal, IonToggle, IonText } from '@ionic/react';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonSegment, IonSegmentButton, IonButton, IonDatetime, IonModal, IonToggle, IonText, IonSpinner } from '@ionic/react';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { refreshDevocionales } from '../services/devocionalService';
+import { refreshEstudios } from '../services/estudioService';
 import { getSettings, saveSettings, applyTheme, getFontSizeClass, AppSettings } from '../services/settingsService';
 import './Tab3.css';
 
 const Tab3: React.FC = () => {
   const [settings, setSettings] = useState<AppSettings>(getSettings());
   const [showTimePicker, setShowTimePicker] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const [lastUpdate, setLastUpdate] = useState<string>('');
 
   useEffect(() => {
     applyTheme(settings.theme);
     document.body.classList.remove('font-small', 'font-medium', 'font-large');
     document.body.classList.add(getFontSizeClass(settings.fontSize));
+    
+    const stored = localStorage.getItem('last_update');
+    if (stored) {
+      setLastUpdate(stored);
+    }
   }, []);
 
   const handleThemeChange = (event: any) => {
@@ -22,6 +31,21 @@ const Tab3: React.FC = () => {
       setSettings(newSettings);
       saveSettings(newSettings);
       applyTheme(theme);
+    }
+  };
+
+  const handleUpdateContent = async () => {
+    setUpdating(true);
+    try {
+      await refreshDevocionales();
+      await refreshEstudios();
+      const now = new Date().toLocaleString();
+      setLastUpdate(now);
+      localStorage.setItem('last_update', now);
+    } catch (error) {
+      console.error('Error updating content:', error);
+    } finally {
+      setUpdating(false);
     }
   };
 
@@ -174,6 +198,27 @@ const Tab3: React.FC = () => {
                 </IonLabel>
               </IonItem>
             )}
+          </IonList>
+        </div>
+
+        <div className="config-section">
+          <h2 className="section-title">Contenido</h2>
+          <IonList lines="none">
+            <IonItem>
+              <IonLabel>
+                <h3>Actualizar datos</h3>
+                {lastUpdate && <p>Última actualización: {lastUpdate}</p>}
+              </IonLabel>
+              <IonButton 
+                slot="end" 
+                onClick={handleUpdateContent} 
+                disabled={updating}
+                fill="outline"
+                size="small"
+              >
+                {updating ? <IonSpinner name="dots" /> : 'Actualizar'}
+              </IonButton>
+            </IonItem>
           </IonList>
         </div>
 
